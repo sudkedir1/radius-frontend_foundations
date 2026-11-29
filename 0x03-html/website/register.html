@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Register online for Jimma Tech and Dev Summit 2026. Reserve your free student pass or general admission ticket and choose your workshop tracks.">
+  <meta name="description" content="Register online for Jimma Tech and Dev Summit 2026. Complete the validated registration form or search available workshop tracks.">
   <title>Register | Jimma Tech & Dev Summit 2026</title>
 </head>
 <body>
@@ -23,96 +23,159 @@
   <main>
     <h1>Register for JTDS 2026</h1>
     <p>
-      Complete the form below to reserve your seat for December 18–19, 2026. Fields marked as
-      required must be filled out before submitting your registration.
+      Reserve your pass for December 18–19, 2026 at the Main Campus Auditorium in Jimma.
+      Complete all required fields accurately so your digital entry badge can be issued.
     </p>
 
     <hr>
 
-    <!-- Ticket Information Section -->
-    <section id="ticket-tiers">
-      <h2>Ticket Tiers & Deadlines</h2>
-      <ul>
-        <li><strong>Student Pass (Free):</strong> Includes access to all keynotes, labs, and digital materials with a valid university ID.</li>
-        <li><strong>General Admission (500 ETB):</strong> Full two-day access plus lunch vouchers and community sponsorship credit.</li>
-      </ul>
+    <!-- Secondary Search Form (GET) -->
+    <section id="track-search">
+      <h2>Search Summit Sessions</h2>
+      <form action="register.html" method="get">
+        <p>
+          <label for="session-query">Search by topic or keyword:</label><br>
+          <input type="text" id="session-query" name="q" required>
+          <button type="submit">Search</button>
+        </p>
+      </form>
     </section>
 
     <hr>
 
-    <!-- Registration Form Section -->
-    <section id="registration-form">
+    <!-- Primary Registration Form (POST) -->
+    <section id="registration-section">
       <h2>Attendee Registration Form</h2>
 
-      <form action="#" method="post">
+      <form action="/submit" method="post">
+        <!-- Fieldset 1: Personal & Account Information -->
         <fieldset>
-          <legend>Personal Details</legend>
+          <legend>Personal & Account Details</legend>
 
           <p>
-            <label for="full-name">Full Name:</label><br>
-            <input type="text" id="full-name" name="full_name" required>
+            <label for="full-name">Full Name (Required, 3–60 characters):</label><br>
+            <input
+              type="text"
+              id="full-name"
+              name="full_name"
+              minlength="3"
+              maxlength="60"
+              required>
           </p>
 
           <p>
-            <label for="email">Email Address:</label><br>
-            <input type="email" id="email" name="email" required>
+            <label for="email">Email Address (Required):</label><br>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required>
           </p>
 
           <p>
-            <label for="phone">Phone Number:</label><br>
-            <input type="tel" id="phone" name="phone" placeholder="+251 900 000 000">
+            <label for="phone">Phone Number (Optional):</label><br>
+            <input
+              type="tel"
+              id="phone"
+              name="phone">
+          </p>
+
+          <p>
+            <label for="username">Portal Username (4–16 letters or numbers, Required):</label><br>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              pattern="[A-Za-z0-9]{4,16}"
+              title="Username must be 4 to 16 characters long and contain only English letters and numbers (no spaces or symbols)."
+              required>
+          </p>
+
+          <p>
+            <label for="password">Badge Portal Password (Minimum 8 characters, Required):</label><br>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              minlength="8"
+              required>
           </p>
         </fieldset>
 
+        <!-- Fieldset 2: Attendance & Profile Preferences -->
         <fieldset>
-          <legend>Attendee Profile</legend>
+          <legend>Attendance & Workshop Preferences</legend>
 
           <p>
-            <label for="role">Primary Role:</label><br>
-            <select id="role" name="role" required>
-              <option value="">-- Select your role --</option>
-              <option value="student">University Student</option>
-              <option value="developer">Software Developer</option>
-              <option value="designer">UI/UX Designer</option>
-              <option value="other">Founder / Recruiter / Other</option>
+            <label for="arrival-date">Preferred Arrival Date (Dec 17–19, 2026):</label><br>
+            <input
+              type="date"
+              id="arrival-date"
+              name="arrival_date"
+              min="2026-12-17"
+              max="2026-12-19"
+              required>
+          </p>
+
+          <p>
+            <label for="coding-years">Years of Coding Experience (0–30):</label><br>
+            <input
+              type="number"
+              id="coding-years"
+              name="coding_years"
+              min="0"
+              max="30"
+              required>
+          </p>
+
+          <p>
+            <label for="primary-track">Primary Conference Track:</label><br>
+            <select id="primary-track" name="primary_track" required>
+              <option value="" selected disabled>-- Choose your primary track --</option>
+              <option value="web-engineering">Modern Web Engineering</option>
+              <option value="linux-open-source">Linux, Git & Open Source</option>
+              <option value="product-design">Product Design & Prototyping</option>
+              <option value="career-mentorship">Student Career & Mentorship</option>
             </select>
           </p>
 
-          <p>Ticket Type:</p>
+          <!-- Radio Button Group with its own Fieldset & Legend -->
+          <fieldset>
+            <legend>Ticket Tier Selection</legend>
+            <p>
+              <input type="radio" id="tier-student" name="ticket_tier" value="student" checked>
+              <label for="tier-student">Student Pass (Free with University ID)</label><br>
+
+              <input type="radio" id="tier-general" name="ticket_tier" value="general">
+              <label for="tier-general">General Admission (500 ETB)</label><br>
+
+              <input type="radio" id="tier-supporter" name="ticket_tier" value="supporter">
+              <label for="tier-supporter">Community Supporter Pass (1,500 ETB)</label>
+            </p>
+          </fieldset>
+
           <p>
-            <input type="radio" id="tier-student" name="ticket_tier" value="student" checked>
-            <label for="tier-student">Student Pass (Free)</label><br>
-            <input type="radio" id="tier-general" name="ticket_tier" value="general">
-            <label for="tier-general">General Admission (500 ETB)</label>
+            <label for="special-notes">Accessibility or Dietary Requirements (Max 250 characters):</label><br>
+            <textarea
+              id="special-notes"
+              name="special_notes"
+              rows="4"
+              cols="45"
+              maxlength="250"></textarea>
           </p>
-        </fieldset>
-
-        <fieldset>
-          <legend>Workshop Preferences</legend>
-
-          <p>Select the tracks you plan to attend:</p>
-          <p>
-            <input type="checkbox" id="track-web" name="tracks" value="web">
-            <label for="track-web">Modern Web Engineering</label><br>
-            <input type="checkbox" id="track-linux" name="tracks" value="linux">
-            <label for="track-linux">Linux, Git & Open Source</label><br>
-            <input type="checkbox" id="track-design" name="tracks" value="design">
-            <label for="track-design">Product Design & Prototyping</label>
-          </p>
 
           <p>
-            <label for="notes">Accessibility or Dietary Notes (Optional):</label><br>
-            <textarea id="notes" name="notes" rows="4" cols="40"></textarea>
+            <input type="checkbox" id="newsletter-optin" name="newsletter_optin" value="yes">
+            <label for="newsletter-optin">Send me monthly developer meetup updates via email (Optional)</label><br>
+
+            <input type="checkbox" id="agree-conduct" name="agree_conduct" value="accepted" required>
+            <label for="agree-conduct">I agree to abide by the JTDS Community Code of Conduct (Required)</label>
           </p>
         </fieldset>
 
         <p>
-          <input type="checkbox" id="code-of-conduct" name="code_of_conduct" required>
-          <label for="code-of-conduct">I agree to follow the summit community code of conduct.</label>
-        </p>
-
-        <p>
-          <button type="submit">Complete Registration</button>
+          <button type="submit">Submit Registration</button>
+          <button type="reset">Reset Form</button>
         </p>
       </form>
     </section>
