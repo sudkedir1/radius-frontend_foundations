@@ -1,0 +1,77 @@
+.nav-link {
+  padding: 0.65em 1em;
+}
+
+.menu-card {
+  min-height: 15rem;
+  border-color: rgb(216, 194, 170);
+  border-radius: 0.75rem;
+  background-color: #fffaf3;
+  box-shadow: 0 0.3rem 0.9rem rgb(48 39 31 / 12%);
+}
+
+.hero {
+  height: 200px;
+  margin-bottom: 1.5rem;
+  padding: 2rem;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background-color: hsl(24, 38%, 25%);
+  background-image:
+    radial-gradient(ellipse at 82% 25%, hsl(37, 68%, 53%) 0, transparent 28%),
+    linear-gradient(115deg, hsl(24, 44%, 30%), hsl(15, 45%, 17%));
+  background-size: cover;
+  background-position: center;
+  color: white;
+}
+
+.hero p {
+  margin: 0;
+  color: white;
+}
+
+.hero-kicker {
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero .hero-message {
+  margin-top: 0.6rem;
+  font-size: 2rem;
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 0.8rem;
+  border-radius: 50%;
+  background-color: #b87945;
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: 1.4rem;
+  font-weight: bold;
+  line-height: 80px;
+  text-align: center;
+}
+
+.specials {
+  height: 120px;
+  margin-top: 1rem;
+  padding: 1rem;
+  overflow: auto;
+  border: 1px solid rgb(216, 194, 170);
+  border-radius: 0.5rem;
+  background-color: #fffaf3;
+}
+
+.specials h2 {
+  margin: 0 0 0.5rem;
+  color: #6a442c;
+  font-size: 1.25rem;
+}
+
+.specials p {
+  margin: 0 0 0.5rem;
+  line-height: 1.5;
+}
