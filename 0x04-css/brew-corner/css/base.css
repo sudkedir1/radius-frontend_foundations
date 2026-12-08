@@ -1,0 +1,84 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2rem;
+  background-color: #f7f1e8;
+  color: #30271f;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.site-header,
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+.site-nav {
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #d8c8b7;
+}
+
+.nav-link {
+  display: inline-block;
+  margin-right: 0.5rem;
+  padding: 0.65rem 1rem;
+  border-radius: 0.35rem;
+  background-color: #4a3325;
+  color: #fffaf3;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  background-color: #684a35;
+}
+
+#welcome {
+  margin: 2rem 0 0.5rem;
+  color: #4a3325;
+  font-size: 2.5rem;
+}
+
+.intro {
+  margin: 0 0 1.5rem;
+  color: #66564a;
+  font-size: 1.1rem;
+}
+
+p {
+  color: #57483d;
+}
+
+.menu-card {
+  display: inline-block;
+  width: 31%;
+  min-height: 12rem;
+  margin: 0.5rem 0.7%;
+  padding: 1.25rem;
+  border: 1px solid #d8c8b7;
+  border-radius: 0.5rem;
+  background-color: #fffdf9;
+  box-shadow: 0 0.25rem 0.75rem rgb(48 39 31 / 8%);
+  vertical-align: top;
+}
+
+.menu-card h2 {
+  margin-top: 0;
+  color: #6a442c;
+  font-size: 1.35rem;
+}
+
+.menu-card p {
+  margin-bottom: 0;
+  color: #78614f;
+  line-height: 1.6;
+}
+
+@media (max-width: 48rem) {
+  .menu-card {
+    width: 100%;
+    margin: 0.5rem 0;
+  }
+}
