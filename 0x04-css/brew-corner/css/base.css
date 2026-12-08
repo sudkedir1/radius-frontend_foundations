@@ -4,77 +4,103 @@
 
 body {
   margin: 0;
-  padding: 2rem;
-  background-color: #f7f1e8;
-  color: #30271f;
-  font-family: Georgia, "Times New Roman", serif;
+  padding: var(--space-md);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: "Poppins", Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
 }
 
-.site-header,
+.header,
 main {
   max-width: 60rem;
   margin: 0 auto;
 }
 
-.site-nav {
-  padding-bottom: 2rem;
-  border-bottom: 1px solid #d8c8b7;
+.nav {
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-primary);
 }
 
-.nav-link {
+.nav__link {
   display: inline-block;
-  margin-right: 0.5rem;
-  border-radius: 0.35rem;
-  background-color: #4a3325;
-  color: #fffaf3;
+  margin-right: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   text-decoration: none;
 }
 
-.nav-link:hover {
-  background-color: #684a35;
+.nav__link:hover {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
 }
 
-#welcome {
-  margin: 2rem 0 0.5rem;
-  color: #4a3325;
+.header__title {
+  margin: var(--space-md) 0 var(--space-sm);
+  color: var(--color-primary);
   font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-align: center;
 }
 
-.intro {
-  margin: 0 0 1.5rem;
-  color: #66564a;
+.header__intro {
+  margin: 0 0 var(--space-md);
+  color: var(--color-text);
   font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: center;
 }
 
 p {
-  color: #57483d;
+  color: var(--color-text);
 }
 
-.menu-card {
+section {
+  text-align: center;
+}
+
+.card {
   display: inline-block;
   width: 31%;
-  min-height: 12rem;
-  margin: 0.5rem 0.7%;
-  padding: 1.25rem;
-  border: 1px solid #d8c8b7;
+  min-height: 15rem;
+  margin: var(--space-sm) 0;
+  padding: var(--space-md);
+  border: 1px solid var(--color-primary);
   vertical-align: top;
+  text-align: left;
 }
 
-.menu-card h2 {
+.card__title {
   margin-top: 0;
-  color: #6a442c;
+  color: var(--color-primary);
   font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-.menu-card p {
+.card p {
   margin-bottom: 0;
-  color: #78614f;
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 400;
   line-height: 1.6;
 }
 
 @media (max-width: 48rem) {
-  .menu-card {
+  .card {
     width: 100%;
-    margin: 0.5rem 0;
+    margin: var(--space-sm) 0;
   }
 }
